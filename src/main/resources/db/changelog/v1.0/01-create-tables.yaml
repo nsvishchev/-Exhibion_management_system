@@ -1,0 +1,159 @@
+databaseChangeLog:
+  - changeSet:
+      id: 01-create-users-table
+      author: nsvishchev
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: username
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - createIndex:
+            tableName: users
+            indexName: idx_users_username
+            columns:
+              - column:
+                  name: username
+
+  - changeSet:
+      id: 02-create-exhibition-table
+      author: nsvishchev
+      changes:
+        - createTable:
+            tableName: exhibitions
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_time
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: location
+                  type: VARCHAR(500)
+              - column:
+                  name: moderator_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_exhibition_moderator
+                    references: users(id)
+        - createIndex:
+            tableName: exhibitions
+            indexName: idx_exhibitions_dates
+            columns:
+              - column:
+                  name: start_date
+              - column:
+                  name: end_time
+
+  - changeSet:
+      id: 03-create-ticket-table
+      author: nsvishchev
+      changes:
+        - createTable:
+            tableName: tickets
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_ticket_user
+                    references: users(id)
+              - column:
+                  name: exhibition_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_ticket_exhibition
+                    references: exhibitions(id)
+              - column:
+                  name: purchase_date
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+                  defaultValue: "BOOKED"
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+        - addUniqueConstraint:
+            tableName: tickets
+            columnNames: user_id, exhibition_id
+            constraintName: uk_ticket_user_exhibition
+        - createIndex:
+            tableName: tickets
+            indexName: idx_tickets_user
+            columns:
+              - column:
+                  name: user_id
+        - createIndex:
+            tableName: tickets
+            indexName: idx_tickets_exhibition
+            columns:
+              - column:
+                  name: exhibition_id

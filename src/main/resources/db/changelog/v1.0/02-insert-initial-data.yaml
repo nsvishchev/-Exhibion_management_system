@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 01-insert-admin-user
+      author: nsvishchev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: "admin"
+              - column:
+                  name: email
+                  value: "admin@email.ru"
+              - column:
+                  name: password
+                  value: "12345"
+              - column:
+                  name: role
+                  value: "ROLE_ADMIN"
+              - column:
+                  name: created_at
+                  valueComputed: CURRENT_TIMESTAMP

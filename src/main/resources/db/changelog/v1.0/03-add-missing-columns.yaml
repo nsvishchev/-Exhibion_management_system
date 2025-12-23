@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-missing-timestamp-columns
+      author: your_name
+      changes:
+        - addColumn:
+            tableName: exhibitions
+            columns:
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
