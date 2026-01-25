@@ -53,7 +53,7 @@ src/main/java/com/exhibition/
 ### Шаги для запуска
 1.  Клонируйте репозиторий:
     ```bash
-    git clone https://github.com/your-username/exhibition-management-system.git
+    git clone https://github.com/nsvishchev/-Exhibion_management_system
     ```
 2.  Создайте базу данных в PostgreSQL:
     ```sql
